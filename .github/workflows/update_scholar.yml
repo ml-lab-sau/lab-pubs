@@ -1,8 +1,8 @@
-name: Update Scholar Publications (10 New Every 10m)
+name: Sync Lab Publications
 
 on:
   schedule:
-    - cron: "*/10 * * * *" # Every 10 min; switch back to "0 3 * * 1" once sync finishes
+    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC (08:30 IST)
   workflow_dispatch:
     inputs:
       new_limit:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
 
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch Up to 10 New Publications (Latest to Oldest)
+      - name: Fetch New Papers & Check All Existing Citations
         env:
           AUTHOR_ID: ${{ vars.AUTHOR_ID }}
           MAILTO: ${{ vars.OPENALEX_MAILTO }}
@@ -36,12 +36,13 @@ jobs:
           NEW_LIMIT: ${{ inputs.new_limit || '10' }}
         run: |
           python -u -c "
-          import json, os, re, urllib.parse, urllib.request
+          import json, os, re, time, urllib.error, urllib.parse, urllib.request
 
           author_id = (os.environ.get('AUTHOR_ID') or '').strip()
           mailto = (os.environ.get('MAILTO') or '').strip()
           api_key = (os.environ.get('API_KEY') or '').strip()
           new_limit = max(1, int(os.environ.get('NEW_LIMIT') or '10'))
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
           max_scan_pages = 10
 
           if not author_id:
@@ -55,6 +56,11 @@ jobs:
           else:
               filter_key = 'author.id'
 
+          def write_summary(lines):
+              if summary_path:
+                  with open(summary_path, 'a', encoding='utf-8') as sf:
+                      sf.write('\n'.join(lines) + '\n')
+
           def norm_title(t):
               return re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
 
@@ -65,14 +71,25 @@ jobs:
                       val = val[len(prefix):]
               return val.strip()
 
+          def norm_oid(oid):
+              val = (oid or '').strip()
+              if not val:
+                  return ''
+              return val.rsplit('/', 1)[-1].upper()
+
           def paper_key(p):
-              oid = (p.get('openalex_id') or '').strip().lower()
+              oid = norm_oid(p.get('openalex_id'))
               if oid:
                   return f'id:{oid}'
               doi = norm_doi(p.get('doi'))
               if doi:
                   return f'doi:{doi}'
               return f'ty:{norm_title(p.get(\"title\"))}|{p.get(\"year\", 0)}'
+
+          def fetch_json(url, headers):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.loads(resp.read().decode('utf-8'))
 
           existing = []
           if os.path.exists('publications.json'):
@@ -84,20 +101,25 @@ jobs:
           seen_keys = {paper_key(p) for p in existing}
           seen_dois = {norm_doi(p.get('doi')) for p in existing if norm_doi(p.get('doi'))}
           seen_titles = {norm_title(p.get('title')) for p in existing if p.get('title')}
-          print(f'Loaded {len(existing)} existing publications (skipping duplicates).', flush=True)
+          print(f'Loaded {len(existing)} existing publications.', flush=True)
 
           headers = {'User-Agent': 'mlsilab-pubs'}
           if mailto:
               headers['User-Agent'] = f'mlsilab-pubs (mailto:{mailto})'
 
           newly_added = []
+          citation_updates = []  # (title, old_cited, new_cited)
           scanned = 0
           skipped = 0
           cursor = '*'
           use_cursor = bool(api_key)
+          fresh_by_oid = {}
+          fresh_by_doi = {}
+          fresh_by_title = {}
 
+          # 1) Scan OpenAlex author works (latest to oldest)
           for page in range(1, max_scan_pages + 1):
-              if len(newly_added) >= new_limit:
+              if len(newly_added) >= new_limit and page > 2:
                   break
 
               params = {
@@ -109,17 +131,13 @@ jobs:
                   params['cursor'] = cursor
               else:
                   params['page'] = str(page)
-
               if mailto:
                   params['mailto'] = mailto
               if api_key:
                   params['api_key'] = api_key
 
               url = 'https://api.openalex.org/works?' + urllib.parse.urlencode(params)
-              req = urllib.request.Request(url, headers=headers)
-              with urllib.request.urlopen(req, timeout=30) as resp:
-                  data = json.loads(resp.read().decode('utf-8'))
-
+              data = fetch_json(url, headers)
               results = data.get('results') or []
               if not results:
                   break
@@ -131,10 +149,20 @@ jobs:
                   doi = (w.get('doi') or '').strip()
                   doi_norm = norm_doi(doi)
                   oid = (w.get('id') or '').strip()
+                  oid_short = norm_oid(oid)
                   title = w.get('title') or 'Untitled'
+                  t_norm = norm_title(title)
                   pub_date = w.get('publication_date') or ''
                   year = w.get('publication_year') or 0
                   cited = int(w.get('cited_by_count') or 0)
+                  wtype = w.get('type') or ''
+
+                  if oid_short:
+                      fresh_by_oid[oid_short] = (cited, oid, pub_date, wtype)
+                  if doi_norm:
+                      fresh_by_doi[doi_norm] = (cited, oid, pub_date, wtype)
+                  if t_norm:
+                      fresh_by_title[t_norm] = (cited, oid, pub_date, wtype)
 
                   candidate = {
                       'openalex_id': oid,
@@ -146,7 +174,7 @@ jobs:
                           if a.get('author', {}).get('display_name')
                       ),
                       'venue': src.get('display_name') or '',
-                      'type': w.get('type') or '',
+                      'type': wtype,
                       'publication_date': pub_date,
                       'year': year,
                       'cited_by': cited,
@@ -154,7 +182,6 @@ jobs:
                   }
 
                   k = paper_key(candidate)
-                  t_norm = norm_title(title)
                   if (
                       k in seen_keys
                       or (doi_norm and doi_norm in seen_dois)
@@ -163,30 +190,117 @@ jobs:
                       skipped += 1
                       continue
 
-                  seen_keys.add(k)
-                  if doi_norm:
-                      seen_dois.add(doi_norm)
-                  if t_norm:
-                      seen_titles.add(t_norm)
-                  newly_added.append(candidate)
-
-                  if len(newly_added) >= new_limit:
-                      break
+                  if len(newly_added) < new_limit:
+                      seen_keys.add(k)
+                      if doi_norm:
+                          seen_dois.add(doi_norm)
+                      if t_norm:
+                          seen_titles.add(t_norm)
+                      newly_added.append(candidate)
 
               if use_cursor:
                   cursor = (data.get('meta') or {}).get('next_cursor')
                   if not cursor:
                       break
 
-          if not newly_added:
-              print(f'No new publications found (scanned={scanned}, skipped={skipped}).', flush=True)
+          # 2) Check ALL existing publications for citation increases
+          remaining_for_batch = []
+          for p in existing:
+              old_cited = int(p.get('cited_by') or 0)
+              oid_short = norm_oid(p.get('openalex_id'))
+              doi_norm = norm_doi(p.get('doi'))
+              t_norm = norm_title(p.get('title'))
+
+              match = None
+              if oid_short and oid_short in fresh_by_oid:
+                  match = fresh_by_oid[oid_short]
+              elif doi_norm and doi_norm in fresh_by_doi:
+                  match = fresh_by_doi[doi_norm]
+              elif t_norm and t_norm in fresh_by_title:
+                  match = fresh_by_title[t_norm]
+
+              if match is not None:
+                  new_cited, oid, pub_date, wtype = match
+                  if new_cited > old_cited:
+                      p['cited_by'] = new_cited
+                      citation_updates.append((p.get('title') or 'Untitled', old_cited, new_cited))
+                  if not p.get('openalex_id') and oid:
+                      p['openalex_id'] = oid
+                  if not p.get('publication_date') and pub_date:
+                      p['publication_date'] = pub_date
+                  if not p.get('type') and wtype:
+                      p['type'] = wtype
+              elif oid_short:
+                  remaining_for_batch.append(p)
+
+          for i in range(0, len(remaining_for_batch), 50):
+              chunk = remaining_for_batch[i:i + 50]
+              oids = [norm_oid(p.get('openalex_id')) for p in chunk if norm_oid(p.get('openalex_id'))]
+              if not oids:
+                  continue
+
+              params = {
+                  'filter': 'openalex_id:' + '|'.join(oids),
+                  'per-page': str(len(oids)),
+              }
+              if mailto:
+                  params['mailto'] = mailto
+              if api_key:
+                  params['api_key'] = api_key
+
+              url = 'https://api.openalex.org/works?' + urllib.parse.urlencode(params)
+              try:
+                  data = fetch_json(url, headers)
+              except urllib.error.HTTPError as e:
+                  print(f'Batch lookup warning (HTTP {e.code}), continuing.', flush=True)
+                  continue
+
+              batch_map = {}
+              for w in (data.get('results') or []):
+                  key = norm_oid(w.get('id'))
+                  if key:
+                      batch_map[key] = (
+                          int(w.get('cited_by_count') or 0),
+                          w.get('id') or '',
+                          w.get('publication_date') or '',
+                          w.get('type') or '',
+                      )
+
+              for p in chunk:
+                  key = norm_oid(p.get('openalex_id'))
+                  if key in batch_map:
+                      new_cited, oid, pub_date, wtype = batch_map[key]
+                      old_cited = int(p.get('cited_by') or 0)
+                      if new_cited > old_cited:
+                          p['cited_by'] = new_cited
+                          citation_updates.append((p.get('title') or 'Untitled', old_cited, new_cited))
+                      if not p.get('openalex_id') and oid:
+                          p['openalex_id'] = oid
+                      if not p.get('publication_date') and pub_date:
+                          p['publication_date'] = pub_date
+                      if not p.get('type') and wtype:
+                          p['type'] = wtype
+
+              time.sleep(0.15)
+
+          # 3) Write status report to logs and GitHub Actions Job Summary
+          if not newly_added and not citation_updates:
+              msg = f'No new publications or citation increases found (scanned={scanned}, existing={len(existing)}).'
+              print(f'STATUS: {msg}', flush=True)
+              write_summary([
+                  '## Sync Lab Publications — No Changes',
+                  f'- **New publications found:** 0',
+                  f'- **Citation increases found:** 0',
+                  f'- **Total publications in `publications.json`:** {len(existing)}',
+                  f'- **Works scanned:** {scanned} (skipped duplicates: {skipped})',
+              ])
               raise SystemExit(0)
 
           merged = existing + newly_added
           merged.sort(
               key=lambda x: (
                   x.get('publication_date') or f\"{x.get('year') or 0:04d}-00-00\",
-                  x.get('cited_by') or 0,
+                  int(x.get('cited_by') or 0),
               ),
               reverse=True,
           )
@@ -194,11 +308,30 @@ jobs:
           with open('publications.json', 'w', encoding='utf-8') as f:
               json.dump(merged, f, indent=2, ensure_ascii=False)
 
-          print(
-              f'Added {len(newly_added)} new publications (scanned={scanned}, '
-              f'skipped={skipped}, total={len(merged)}).',
-              flush=True,
-          )
+          print(f'STATUS: Added {len(newly_added)} new publication(s), increased {len(citation_updates)} citation count(s).', flush=True)
+          summary_lines = [
+              '## Sync Lab Publications — Updates Found',
+              f'- **New publications added:** {len(newly_added)}',
+              f'- **Citation counts increased:** {len(citation_updates)}',
+              f'- **Total publications in `publications.json`:** {len(merged)}',
+          ]
+          if newly_added:
+              print('--- NEW PUBLICATIONS ---', flush=True)
+              summary_lines.append('')
+              summary_lines.append('### New Publications')
+              for p in newly_added:
+                  line = f\"{p.get('title')} ({p.get('year')}, cited_by={p.get('cited_by')})\"
+                  print(f'  + {line}', flush=True)
+                  summary_lines.append(f'- {line}')
+          if citation_updates:
+              print('--- CITATION INCREASES ---', flush=True)
+              summary_lines.append('')
+              summary_lines.append('### Citation Increases')
+              for title, old_c, new_c in citation_updates:
+                  line = f'{title}: {old_c} -> {new_c} (+{new_c - old_c})'
+                  print(f'  ^ {line}', flush=True)
+                  summary_lines.append(f'- {line}')
+          write_summary(summary_lines)
           "
 
       - name: Verify Zero Duplicate Titles or DOIs
@@ -233,10 +366,10 @@ jobs:
           assert not dup_t and not dup_d, 'Duplicates found!'
           "
 
-      - name: Commit & Push Only If New Papers Added
+      - name: Commit & Push If Changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add publications.json
-          git diff --cached --quiet || git commit -m "chore: add up to 10 new publications"
+          git diff --cached --quiet || git commit -m "chore: sync new papers and increased citations"
           git push
