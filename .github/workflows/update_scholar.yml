@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch Scholar Profile
         env:
-          SCHOLAR_ID: "user=NqIkygEAAAAJ" # the `user=XXXX` value from the Scholar URL
+          SCHOLAR_ID: "NqIkygEAAAAJ" # the `user=XXXX` value from the Scholar URL
         run: |
           python -c "
           import json, os
