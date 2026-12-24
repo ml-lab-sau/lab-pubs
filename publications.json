@@ -1,0 +1,906 @@
+[
+  {
+    "title": "Robust and efficient learning with granular ball support vector regression",
+    "authors": "Reshma Rastogi, Ankush Bisht, Sanjay Kumar, Suresh Chandra",
+    "venue": "Neural Networks",
+    "year": 2026,
+    "cited_by": 8,
+    "link": "https://doi.org/10.1016/j.neunet.2026.109174"
+  },
+  {
+    "title": "Efficient and robust fuzzy granular ball support vector regression",
+    "authors": "Reshma Rastogi, Ankush Bisht",
+    "venue": "Fuzzy Optimization and Decision Making",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/s10700-026-09490-4"
+  },
+  {
+    "title": "UniCSL: A unified federated learning framework with client-specific LS-DC loss",
+    "authors": "Shuvo Saha Roy, Sambhav Jain, Reshma Rastogi",
+    "venue": "Information Sciences",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1016/j.ins.2026.124118"
+  },
+  {
+    "title": "Performance of Higher Order Ratio Modulation for Robust Molecular Communication Systems",
+    "authors": "Muskan Ahuja, Abhishek K. Gupta, Reshma Rastogi",
+    "venue": "International Conference on Communications and Electronics (ICCE)",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1109/icce70609.2026.11658489"
+  },
+  {
+    "title": "Granular Computing Based Fuzzy Classifier for Tensor Data Classification",
+    "authors": "Reshma Rastogi, Abhijeet Kumar",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-032-18480-1_12"
+  },
+  {
+    "title": "Granular Computing Enhanced Federated Learning Framework on Edge Devices",
+    "authors": "Shuvo Saha Roy, Reshma Rastogi",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-032-18480-1_8"
+  },
+  {
+    "title": "Adaptive Weighted Granular Ball Framework for Robust and Efficient Support Vector Regression",
+    "authors": "Ankush Bisht, Anirud Aggarwal, Sanjay Kumar, Reshma Rastogi",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-032-18480-1_62"
+  },
+  {
+    "title": "Functional data classification using twin support vector machines",
+    "authors": "Reshma Rastogi, Muskan Singhal",
+    "venue": "OPSEARCH",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/s12597-026-01127-9"
+  },
+  {
+    "title": "Semisupervised approach for dominant gene selection and classification",
+    "authors": "Reshma Rastogi, Mamta Bhattarai Lamsal",
+    "venue": "BMC Bioinformatics",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1186/s12859-026-06374-7"
+  },
+  {
+    "title": "Hypergraph-based adaptive manifold learning for gene selection",
+    "authors": "Mamta Bhattarai Lamsal, Reshma Rastogi",
+    "venue": "Knowledge and Information Systems",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/s10115-026-02683-8"
+  },
+  {
+    "title": "Leveraging Hypergraph-Guided Feature Relevance in Multi-Label Learning with Missing Labels",
+    "authors": "Reshma Rastogi, Dev Nirwal, Sanjay Kumar",
+    "venue": "Procedia Computer Science",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1016/j.procs.2026.06.217"
+  },
+  {
+    "title": "DRLF: Deep Reinforcement Learning-Based Fragmentation-Aware Routing and Spectrum Allocation in Elastic Optical Networks",
+    "authors": "Vishnu Prakash, Shrinivas Petale, Reshma Rastogi, Suresh Subramaniam, Bijoy Chand Chatterjee",
+    "venue": "IEEE Transactions on Network and Service Management",
+    "year": 2026,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1109/tnsm.2026.3731113"
+  },
+  {
+    "title": "Unified Twin Support Vector Machines for Large-Scale Pattern Classification",
+    "authors": "Sambhav Jain, Reshma Rastogi",
+    "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence",
+    "year": 2025,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1109/tetci.2025.3641799"
+  },
+  {
+    "title": "A hypergraph embedded entropy approach to gene selection",
+    "authors": "Mamta Bhattarai Lamsal, Reshma Rastogi",
+    "venue": "Knowledge and Information Systems",
+    "year": 2025,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1007/s10115-025-02423-4"
+  },
+  {
+    "title": "Entropy Dependency-based Unsupervised Feature Selection",
+    "authors": "Reshma Rastogi, Era Aich",
+    "venue": "Procedia Computer Science",
+    "year": 2025,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1016/j.procs.2025.04.357"
+  },
+  {
+    "title": "Multi-Label Classification via Sparse Twin Extreme Learning Machine",
+    "authors": "Reshma Rastogi",
+    "venue": "IEEE International Conference on Recent Advances in Computing and Systems (REACS)",
+    "year": 2025,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1109/reacs67479.2025.11413472"
+  },
+  {
+    "title": "Entropy Based Embedded Unsupervised Feature Selection",
+    "authors": "Reshma Rastogi, Era Aich",
+    "venue": "Communications in Computer and Information Science",
+    "year": 2025,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-031-83793-7_5"
+  },
+  {
+    "title": "HyperGraph-based Minimax Probability Machines for Semi-Supervised Learning",
+    "authors": "Reshma Rastogi, Sambhav Jain, Ankush Bisht",
+    "venue": "Procedia Computer Science",
+    "year": 2025,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1016/j.procs.2025.04.625"
+  },
+  {
+    "title": "HyperGraph based Imbalance Multi-label Classification with Label Specific Features",
+    "authors": "Reshma Rastogi, Dev Nirwal",
+    "venue": "Joint International Conference on Data Science & Management of Data (CODS-COMAD)",
+    "year": 2024,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1145/3703323.3703343"
+  },
+  {
+    "title": "Binary-Tree Based Mean-Averaging Estimation for Multi-label Classification",
+    "authors": "Reshma Rastogi, Sayanta Chowdhury",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1007/978-3-031-78192-6_18"
+  },
+  {
+    "title": "Addressing Multi-Label Learning with Missing Labels via Feature Relevance guided Scaled Model Coefficients",
+    "authors": "Sanjay Kumar, Reshma Rastogi",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1007/978-3-031-78383-8_14"
+  },
+  {
+    "title": "Adaptive Graph-Based Manifold Learning for Gene Selection",
+    "authors": "Reshma Rastogi, Mamta Bhattarai Lamsal",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 1,
+    "link": "https://doi.org/10.1007/978-3-031-78107-0_29"
+  },
+  {
+    "title": "Improved Hypergraph Laplacian Based Semi-supervised Support Vector Machine",
+    "authors": "Reshma Rastogi, Dev Nirwal",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-031-78192-6_16"
+  },
+  {
+    "title": "Hypergraph Regularized Semi-supervised Least Squares Twin Support Vector Machine for Multilabel Classification",
+    "authors": "Reshma Rastogi, Dev Nirwal",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-031-78383-8_15"
+  },
+  {
+    "title": "Establishing Interconnections of Similarity-Based Classifiers for Multi-label Learning with Missing Labels",
+    "authors": "Sambhav Jain, Reshma Rastogi",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-031-78166-7_4"
+  },
+  {
+    "title": "Stochastic Quasi-Newton Minimum Complexity Machine for Pattern Classification",
+    "authors": "Reshma Rastogi, Sweta Sharma, Suresh Chandra",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2024,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-031-12700-7_53"
+  },
+  {
+    "title": "Multi-label learning with missing labels using sparse global structure for label-specific features",
+    "authors": "Sanjay Kumar, Nadira Ahmadi, Reshma Rastogi",
+    "venue": "Applied Intelligence",
+    "year": 2023,
+    "cited_by": 20,
+    "link": "https://doi.org/10.1007/s10489-022-04439-7"
+  },
+  {
+    "title": "MLGAN: Addressing Imbalance in Multilabel Learning Using Generative Adversarial Networks",
+    "authors": "Aatif Nisar Dar, Reshma Rastogi",
+    "venue": "International Conference on Emerging Techniques in Computational Intelligence (ICETCI)",
+    "year": 2023,
+    "cited_by": 5,
+    "link": "https://doi.org/10.1109/icetci58599.2023.10331105"
+  },
+  {
+    "title": "Auxiliary Label Embedding for Multi-label Learning with Missing Labels",
+    "authors": "Sanjay Kumar, Reshma Rastogi",
+    "venue": "Lecture Notes in Networks and Systems",
+    "year": 2023,
+    "cited_by": 4,
+    "link": "https://doi.org/10.1007/978-981-19-7867-8_42"
+  },
+  {
+    "title": "Oblique random forests with binary and ternary decision structures and non-parallel hyperplanes classifiers",
+    "authors": "Pooja Saigal, Anubhav David, Reshma Rastogi",
+    "venue": "International Journal of Data Science and Analytics",
+    "year": 2023,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/s41060-023-00472-y"
+  },
+  {
+    "title": "Comprehensive review on twin support vector machines",
+    "authors": "M. Tanveer, T. Rajani, Reshma Rastogi, Yuan‐Hai Shao, M. A. Ganaie",
+    "venue": "Annals of Operations Research",
+    "year": 2022,
+    "cited_by": 359,
+    "link": "https://doi.org/10.1007/s10479-022-04575-w"
+  },
+  {
+    "title": "Low rank label subspace transformation for multi-label learning with missing labels",
+    "authors": "Sanjay Kumar, Reshma Rastogi",
+    "venue": "Information Sciences",
+    "year": 2022,
+    "cited_by": 52,
+    "link": "https://doi.org/10.1016/j.ins.2022.03.015"
+  },
+  {
+    "title": "Parametric non-parallel support vector machines for pattern classification",
+    "authors": "Sambhav Jain, Reshma Rastogi",
+    "venue": "Machine Learning",
+    "year": 2022,
+    "cited_by": 30,
+    "link": "https://doi.org/10.1007/s10994-022-06238-0"
+  },
+  {
+    "title": "Imbalance multi-label data learning with label specific features",
+    "authors": "Reshma Rastogi, Sayed Mortaza",
+    "venue": "Neurocomputing",
+    "year": 2022,
+    "cited_by": 20,
+    "link": "https://doi.org/10.1016/j.neucom.2022.09.085"
+  },
+  {
+    "title": "Discriminatory Label-specific Weights for Multi-label Learning with Missing Labels",
+    "authors": "Reshma Rastogi, Sanjay Kumar",
+    "venue": "Neural Processing Letters",
+    "year": 2022,
+    "cited_by": 19,
+    "link": "https://doi.org/10.1007/s11063-022-10945-z"
+  },
+  {
+    "title": "Time efficient variants of Twin Extreme Learning Machine",
+    "authors": "Pritam Anand, Amisha Bharti, Reshma Rastogi",
+    "venue": "Intelligent Systems with Applications",
+    "year": 2022,
+    "cited_by": 14,
+    "link": "https://doi.org/10.1016/j.iswa.2022.200169"
+  },
+  {
+    "title": "Multi-label learning via minimax probability machine",
+    "authors": "Reshma Rastogi, Sambhav Jain",
+    "venue": "International Journal of Approximate Reasoning",
+    "year": 2022,
+    "cited_by": 7,
+    "link": "https://doi.org/10.1016/j.ijar.2022.02.002"
+  },
+  {
+    "title": "A ν-Support Vector Quantile Regression Model with Automatic Accuracy Control",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "Research Reports on Computer Science",
+    "year": 2022,
+    "cited_by": 5,
+    "link": "https://doi.org/10.37256/rrcs.1220221662"
+  },
+  {
+    "title": "Neo-Twin Support Vector Machines for Pattern Classification",
+    "authors": "Sambhav Jain, Shuvo Saha Roy, Reshma Rastogi",
+    "venue": "International Conference on Decision Aid Sciences and Applications (DASA)",
+    "year": 2022,
+    "cited_by": 3,
+    "link": "https://doi.org/10.1109/dasa54658.2022.9765240"
+  },
+  {
+    "title": "Robust Multi-task Least Squares Twin Support Vector Machines for Classification",
+    "authors": "Reshma Rastogi, Mustaffa Hussain",
+    "venue": "Lecture Notes in Electrical Engineering",
+    "year": 2022,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1007/978-981-19-0840-8_29"
+  },
+  {
+    "title": "Learning Pinball TWSVM efficiently using Privileged Information and its Applications",
+    "authors": "Reshma Rastogi, Aman Pal, Suresh Chandra",
+    "venue": "Research Reports on Computer Science",
+    "year": 2022,
+    "cited_by": 2,
+    "link": "https://doi.org/10.37256/rrcs.1120221325"
+  },
+  {
+    "title": "Multi-label classification with Missing Labels using Label Correlation and Robust Structural Learning",
+    "authors": "Reshma Rastogi, Sayed Mortaza",
+    "venue": "Knowledge-Based Systems",
+    "year": 2021,
+    "cited_by": 39,
+    "link": "https://doi.org/10.1016/j.knosys.2021.107336"
+  },
+  {
+    "title": "Improvement over Pinball Loss Support Vector Machine",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "arXiv",
+    "year": 2021,
+    "cited_by": 6,
+    "link": "https://doi.org/10.48550/arxiv.2106.01109"
+  },
+  {
+    "title": "Efficient Learning of Pinball TWSVM using Privileged Information and its applications",
+    "authors": "Reshma Rastogi, Aman Pal",
+    "venue": "arXiv",
+    "year": 2021,
+    "cited_by": 4,
+    "link": "https://doi.org/10.48550/arxiv.2107.06744"
+  },
+  {
+    "title": "Multi-label Minimax Probability Machine with Multi-manifold Regularisation",
+    "authors": "Sambhav Jain, Reshma Rastogi",
+    "venue": "Research Reports on Computer Science",
+    "year": 2021,
+    "cited_by": 1,
+    "link": "https://doi.org/10.37256/rrcs.1120221193"
+  },
+  {
+    "title": "A class of new Support Vector Regression models",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "Applied Soft Computing",
+    "year": 2020,
+    "cited_by": 56,
+    "link": "https://doi.org/10.1016/j.asoc.2020.106446"
+  },
+  {
+    "title": "A new asymmetric ϵ -insensitive pinball loss function based support vector quantile regression model",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "Applied Soft Computing",
+    "year": 2020,
+    "cited_by": 34,
+    "link": "https://doi.org/10.1016/j.asoc.2020.106473"
+  },
+  {
+    "title": "Sparse support vector machine with pinball loss",
+    "authors": "M. Tanveer, S. C. Sharma, Reshma Rastogi, Pritam Anand",
+    "venue": "Transactions on Emerging Telecommunications Technologies",
+    "year": 2020,
+    "cited_by": 21,
+    "link": "https://doi.org/10.1002/ett.3820"
+  },
+  {
+    "title": "Ternary tree-based structural twin support tensor machine for clustering",
+    "authors": "Reshma Rastogi, Sweta Sharma",
+    "venue": "Pattern Analysis and Applications",
+    "year": 2020,
+    "cited_by": 6,
+    "link": "https://doi.org/10.1007/s10044-020-00902-8"
+  },
+  {
+    "title": "Semi-supervised Weighted Ternary Decision Structure for Multi-category Classification",
+    "authors": "Pooja Saigal, Reshma Rastogi, Suresh Chandra",
+    "venue": "Neural Processing Letters",
+    "year": 2020,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1007/s11063-020-10323-7"
+  },
+  {
+    "title": "Large-Scale Twin Parametric Support Vector Machine Using Pinball Loss Function",
+    "authors": "Sweta Sharma, Reshma Rastogi, Suresh Chandra",
+    "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+    "year": 2019,
+    "cited_by": 50,
+    "link": "https://doi.org/10.1109/tsmc.2019.2896642"
+  },
+  {
+    "title": "Multi-category ternion support vector machine",
+    "authors": "Pooja Saigal, Suresh Chandra, Reshma Rastogi",
+    "venue": "Engineering Applications of Artificial Intelligence",
+    "year": 2019,
+    "cited_by": 13,
+    "link": "https://doi.org/10.1016/j.engappai.2019.06.014"
+  },
+  {
+    "title": "Support Vector Regression via a Combined Reward Cum Penalty Loss Function",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "arXiv",
+    "year": 2019,
+    "cited_by": 3,
+    "link": "https://doi.org/10.48550/arxiv.1904.12331"
+  },
+  {
+    "title": "Oblique Random Forest via Regularized Multisurface Proximal Support Vector Machine",
+    "authors": "Reshma Rastogi, Anubhav David",
+    "venue": "IEEE Global Conference for Advancement in Technology (GCAT)",
+    "year": 2019,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1109/gcat47503.2019.8978384"
+  },
+  {
+    "title": "A Unified Multi-label Relationship Learning",
+    "authors": "Reshma Rastogi, Simran Popli, Nima Dorji Moktan, Sweta Sharma",
+    "venue": "International Conference on Computer Science & Education (ICCSE)",
+    "year": 2019,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1109/iccse.2019.8845526"
+  },
+  {
+    "title": "Semi-supervised Multi-category Classification with Generative Adversarial Networks",
+    "authors": "Reshma Rastogi, Ritesh Gangnani",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2019,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1007/978-3-030-34869-4_32"
+  },
+  {
+    "title": "Generalized Pinball Loss SVMs",
+    "authors": "Reshma Rastogi, Aman Pal, Suresh Chandra",
+    "venue": "Neurocomputing",
+    "year": 2018,
+    "cited_by": 51,
+    "link": "https://doi.org/10.1016/j.neucom.2018.08.079"
+  },
+  {
+    "title": "Large-margin Distribution Machine-based regression",
+    "authors": "Reshma Rastogi, Pritam Anand, Suresh Chandra",
+    "venue": "Neural Computing and Applications",
+    "year": 2018,
+    "cited_by": 26,
+    "link": "https://doi.org/10.1007/s00521-018-3921-3"
+  },
+  {
+    "title": "Attentional Recurrent Neural Networks for Sentence Classification",
+    "authors": "Ankit Kumar, Reshma Rastogi",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2018,
+    "cited_by": 23,
+    "link": "https://doi.org/10.1007/978-981-13-1966-2_49"
+  },
+  {
+    "title": "Fast Laplacian twin support vector machine with active learning for pattern classification",
+    "authors": "Reshma Rastogi, Sweta Sharma",
+    "venue": "Applied Soft Computing",
+    "year": 2018,
+    "cited_by": 16,
+    "link": "https://doi.org/10.1016/j.asoc.2018.10.042"
+  },
+  {
+    "title": "Least Squares Twin Extreme Learning Machine for Pattern Classification",
+    "authors": "Reshma Rastogi, Amisha Bharti",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2018,
+    "cited_by": 16,
+    "link": "https://doi.org/10.1007/978-981-13-1966-2_50"
+  },
+  {
+    "title": "Fuzzy semi-supervised weighted linear loss twin support vector clustering",
+    "authors": "Reshma Rastogi, Aman Pal",
+    "venue": "Knowledge-Based Systems",
+    "year": 2018,
+    "cited_by": 15,
+    "link": "https://doi.org/10.1016/j.knosys.2018.11.027"
+  },
+  {
+    "title": "Stochastic Conjugate Gradient Descent Twin Support Vector Machine for Large Scale Pattern Classification",
+    "authors": "Sweta Sharma, Reshma Rastogi",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2018,
+    "cited_by": 7,
+    "link": "https://doi.org/10.1007/978-3-030-03991-2_54"
+  },
+  {
+    "title": "Self-Attention Enhanced Recurrent Neural Networks for Sentence Classification",
+    "authors": "Ankit Kumar, Reshma Rastogi",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 6,
+    "link": "https://doi.org/10.1109/ssci.2018.8628865"
+  },
+  {
+    "title": "Learning TWSVM using Privilege Information",
+    "authors": "Aman Pal, Reshma Rastogi",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 5,
+    "link": "https://doi.org/10.1109/ssci.2018.8628645"
+  },
+  {
+    "title": "Generalized $$\\varepsilon $$—Loss Function-Based Regression",
+    "authors": "Pritam Anand, Reshma Rastogi, Suresh Chandra",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2018,
+    "cited_by": 4,
+    "link": "https://doi.org/10.1007/978-981-13-0923-6_35"
+  },
+  {
+    "title": "A Privacy-Preserving Twin Support Vector Machine Classifier for Vertical Partitioned Data",
+    "authors": "Pritam Anand, Jay Pratap Pandey, Reshma Rastogi, Suresh Chandra",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2018,
+    "cited_by": 4,
+    "link": "https://doi.org/10.1007/978-981-13-1132-1_42"
+  },
+  {
+    "title": "A Pinball loss based Extreme Learning Machine for pattern classification",
+    "authors": "Pritam Anand, Reshma Rastogi, Amisha Bharti",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1109/ssci.2018.8628905"
+  },
+  {
+    "title": "Insensitive Zone based Pinball Loss Twin Support Vector Machine for Pattern Classification",
+    "authors": "Sweta Sharma, Reshma Rastogi",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1109/ssci.2018.8628771"
+  },
+  {
+    "title": "Exploring Data Reduction Techniques for Time Efficient Support Vector Machine Classifiers",
+    "authors": "Reshma Rastogi, Hamid Safdari, Sweta Sharma",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 2,
+    "link": "https://doi.org/10.1109/ssci.2018.8628716"
+  },
+  {
+    "title": "Maximum Margin Minimum Variance Twin Support Vector Machine",
+    "authors": "Sweta Sharma, Reshma Rastogi",
+    "venue": "IEEE Symposium Series on Computational Intelligence (SSCI)",
+    "year": 2018,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1109/ssci.2018.8628859"
+  },
+  {
+    "title": "Robust Parametric Twin Support Vector Machine for Pattern Classification",
+    "authors": "Reshma Rastogi, Sweta Sharma, Suresh Chandra",
+    "venue": "Neural Processing Letters",
+    "year": 2017,
+    "cited_by": 42,
+    "link": "https://doi.org/10.1007/s11063-017-9633-3"
+  },
+  {
+    "title": "Angle-based twin support vector machine",
+    "authors": "Reshma Rastogi, Pooja Saigal, Suresh Chandra",
+    "venue": "Annals of Operations Research",
+    "year": 2017,
+    "cited_by": 27,
+    "link": "https://doi.org/10.1007/s10479-017-2604-2"
+  },
+  {
+    "title": "Tree-based localized fuzzy twin support vector clustering with square loss function",
+    "authors": "Reshma Rastogi, Pooja Saigal",
+    "venue": "Applied Intelligence",
+    "year": 2017,
+    "cited_by": 25,
+    "link": "https://doi.org/10.1007/s10489-016-0886-8"
+  },
+  {
+    "title": "Angle-based twin parametric-margin support vector machine for pattern classification",
+    "authors": "Reshma Rastogi, Pooja Saigal, Suresh Chandra",
+    "venue": "Knowledge-Based Systems",
+    "year": 2017,
+    "cited_by": 23,
+    "link": "https://doi.org/10.1016/j.knosys.2017.10.008"
+  },
+  {
+    "title": "-norm Twin Support Vector Machine-based Regression",
+    "authors": "Reshma Rastogi, Pritam Anand, Suresh Chandra",
+    "venue": "Optimization",
+    "year": 2017,
+    "cited_by": 10,
+    "link": "https://doi.org/10.1080/02331934.2017.1364739"
+  },
+  {
+    "title": "Divide and conquer approach for semi-supervised multi-category classification through localized kernel spectral clustering",
+    "authors": "Pooja Saigal, Khanna Vaibhav, Reshma Rastogi",
+    "venue": "Neurocomputing",
+    "year": 2017,
+    "cited_by": 8,
+    "link": "https://doi.org/10.1016/j.neucom.2017.01.065"
+  },
+  {
+    "title": "Tree-Based Structural Twin Support Tensor Clustering with Square Loss Function",
+    "authors": "Reshma Rastogi, Sweta Sharma",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2017,
+    "cited_by": 3,
+    "link": "https://doi.org/10.1007/978-3-319-69900-4_4"
+  },
+  {
+    "title": "Robust least squares twin support vector machine for human activity recognition",
+    "authors": "Reshma Rastogi, Sweta Sharma",
+    "venue": "Applied Soft Computing",
+    "year": 2016,
+    "cited_by": 78,
+    "link": "https://doi.org/10.1016/j.asoc.2016.05.025"
+  },
+  {
+    "title": "Fuzzy least squares twin support vector clustering",
+    "authors": "Reshma Rastogi, Aman Pal, Suresh Chandra",
+    "venue": "Neural Computing and Applications",
+    "year": 2016,
+    "cited_by": 35,
+    "link": "https://doi.org/10.1007/s00521-016-2468-4"
+  },
+  {
+    "title": "Improvements on ν -Twin Support Vector Machine",
+    "authors": "Reshma Rastogi, Pooja Saigal, Suresh Chandra",
+    "venue": "Neural Networks",
+    "year": 2016,
+    "cited_by": 33,
+    "link": "https://doi.org/10.1016/j.neunet.2016.03.011"
+  },
+  {
+    "title": "A ν-twin support vector machine based regression with automatic accuracy control",
+    "authors": "Reshma Rastogi, Pritam Anand, Suresh Chandra",
+    "venue": "Applied Intelligence",
+    "year": 2016,
+    "cited_by": 27,
+    "link": "https://doi.org/10.1007/s10489-016-0860-5"
+  },
+  {
+    "title": "Multi-category laplacian least squares twin support vector machine",
+    "authors": "Reshma Rastogi, Aman Pal",
+    "venue": "Applied Intelligence",
+    "year": 2016,
+    "cited_by": 14,
+    "link": "https://doi.org/10.1007/s10489-016-0770-6"
+  },
+  {
+    "title": "Twin Support Vector Machines (TWSVM) for Classification",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Studies in Computational Intelligence",
+    "year": 2016,
+    "cited_by": 10,
+    "link": "https://doi.org/10.1007/978-3-319-46186-1_3"
+  },
+  {
+    "title": "Tree based multi-category Laplacian TWSVM for content based image retrieval",
+    "authors": "Reshma Rastogi, Aman Pal",
+    "venue": "International Journal of Machine Learning and Cybernetics",
+    "year": 2016,
+    "cited_by": 10,
+    "link": "https://doi.org/10.1007/s13042-016-0493-3"
+  },
+  {
+    "title": "Robust Parametric Twin Support Vector Machine and Its Application in Human Activity Recognition",
+    "authors": "Reshma Rastogi, Sweta Sharma",
+    "venue": "Advances in Intelligent Systems and Computing",
+    "year": 2016,
+    "cited_by": 9,
+    "link": "https://doi.org/10.1007/978-981-10-2104-6_18"
+  },
+  {
+    "title": "Generalized Eigenvalue Proximal Support Vector Machines",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Studies in Computational Intelligence",
+    "year": 2016,
+    "cited_by": 9,
+    "link": "https://doi.org/10.1007/978-3-319-46186-1_2"
+  },
+  {
+    "title": "Weighted Linear Loss Twin Support Vector Clustering",
+    "authors": "Reshma Rastogi, Aman Pal",
+    "venue": "Joint International Conference on Data Science & Management of Data (CODS-COMAD)",
+    "year": 2016,
+    "cited_by": 5,
+    "link": "https://doi.org/10.1145/2888451.2888467"
+  },
+  {
+    "title": "Introduction",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Studies in Computational Intelligence",
+    "year": 2016,
+    "cited_by": 3,
+    "link": "https://doi.org/10.1007/978-3-319-46186-1_1"
+  },
+  {
+    "title": "TWSVR: Regression via Twin Support Vector Machine",
+    "authors": "Reshma Rastogi, Keshav Goyal, Suresh Chandra",
+    "venue": "Neural Networks",
+    "year": 2015,
+    "cited_by": 74,
+    "link": "https://doi.org/10.1016/j.neunet.2015.10.007"
+  },
+  {
+    "title": "Color image classification and retrieval through ternary decision structure based multi-category TWSVM",
+    "authors": "Reshma Rastogi, Pooja Saigal",
+    "venue": "Neurocomputing",
+    "year": 2015,
+    "cited_by": 26,
+    "link": "https://doi.org/10.1016/j.neucom.2015.03.074"
+  },
+  {
+    "title": "Nonparallel hyperplane classifiers for multi-category classification",
+    "authors": "Pooja Saigal, Reshma Rastogi",
+    "venue": "IEEE Workshop on Computational Intelligence: Theories, Applications and Future Directions (WCI)",
+    "year": 2015,
+    "cited_by": 6,
+    "link": "https://doi.org/10.1109/wci.2015.7495510"
+  },
+  {
+    "title": "Twin Support Vector Machine based Regression",
+    "authors": "Reshma Rastogi, Keshav Goyal, Suresh Chandra",
+    "venue": "International Conference on Advances in Pattern Recognition",
+    "year": 2015,
+    "cited_by": 6,
+    "link": "https://doi.org/10.1109/icapr.2015.7050651"
+  },
+  {
+    "title": "Efficient trading frontier: a shortage function approach",
+    "authors": "Reshma Rastogi, Suresh Chandra",
+    "venue": "Optimization",
+    "year": 2014,
+    "cited_by": 8,
+    "link": "https://doi.org/10.1080/02331934.2014.883508"
+  },
+  {
+    "title": "Single asset optimal trading strategies with stochastic dominance constraints",
+    "authors": "Reshma Rastogi, Avikant Bhardwaj, Suresh Chandra",
+    "venue": "Annals of Operations Research",
+    "year": 2014,
+    "cited_by": 7,
+    "link": "https://doi.org/10.1007/s10479-014-1697-0"
+  },
+  {
+    "title": "Proximal support tensor machines",
+    "authors": "Reshma Rastogi, Anuj Karpatne, Suresh Chandra",
+    "venue": "International Journal of Machine Learning and Cybernetics",
+    "year": 2012,
+    "cited_by": 30,
+    "link": "https://doi.org/10.1007/s13042-012-0132-6"
+  },
+  {
+    "title": "Twin support vector regression for the simultaneous learning of a function and its derivatives",
+    "authors": "Reshma Rastogi, Anuj Karpatne, Suresh Chandra",
+    "venue": "International Journal of Machine Learning and Cybernetics",
+    "year": 2012,
+    "cited_by": 25,
+    "link": "https://doi.org/10.1007/s13042-012-0072-1"
+  },
+  {
+    "title": "Optimal execution with weighted impact functions: a quadratic programming approach",
+    "authors": "Reshma Rastogi, Nishil Gupta, Arpit Chaudhary, Suresh Chandra",
+    "venue": "Optimization Letters",
+    "year": 2012,
+    "cited_by": 6,
+    "link": "https://doi.org/10.1007/s11590-012-0441-4"
+  },
+  {
+    "title": "Generalized eigenvalue proximal support vector regressor",
+    "authors": "Reshma Rastogi, Anuj Karpatne, Suresh Chandra",
+    "venue": "Expert Systems with Applications",
+    "year": 2011,
+    "cited_by": 12,
+    "link": "https://doi.org/10.1016/j.eswa.2011.04.121"
+  },
+  {
+    "title": "Knowledge based Least Squares Twin support vector machines",
+    "authors": "Manish Kumar, Reshma Rastogi, Mahesh Gopal, Suresh Chandra",
+    "venue": "Information Sciences",
+    "year": 2010,
+    "cited_by": 51,
+    "link": "https://doi.org/10.1016/j.ins.2010.07.034"
+  },
+  {
+    "title": "Learning the optimal kernel for Fisher discriminant analysis via second order cone programming",
+    "authors": "Reshma Rastogi, Jayadeva, Suresh Chandra",
+    "venue": "European Journal of Operational Research",
+    "year": 2009,
+    "cited_by": 18,
+    "link": "https://doi.org/10.1016/j.ejor.2009.09.020"
+  },
+  {
+    "title": "Optimal kernel selection in twin support vector machines",
+    "authors": "Reshma Rastogi, Jayadeva, Suresh Chandra",
+    "venue": "Optimization Letters",
+    "year": 2008,
+    "cited_by": 112,
+    "link": "https://doi.org/10.1007/s11590-008-0092-7"
+  },
+  {
+    "title": "Regularized least squares support vector regression for the simultaneous learning of a function and its derivatives",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Information Sciences",
+    "year": 2008,
+    "cited_by": 33,
+    "link": "https://doi.org/10.1016/j.ins.2008.04.007"
+  },
+  {
+    "title": "Mathematical programming applications in machine learning",
+    "authors": "Reshma Rastogi",
+    "venue": "",
+    "year": 2008,
+    "cited_by": 12,
+    "link": "http://eprint.iitd.ac.in/handle/12345678/4821"
+  },
+  {
+    "title": "Linear potential proximal support vector machines for pattern classification",
+    "authors": "Reshma Rastogi, Jayadeva, Suresh Chandra",
+    "venue": "Optimization methods & software",
+    "year": 2008,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1080/10556780802102636"
+  },
+  {
+    "title": "Twin Support Vector Machines for Pattern Classification",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "year": 2007,
+    "cited_by": 1654,
+    "link": "https://doi.org/10.1109/tpami.2007.1068"
+  },
+  {
+    "title": "Regularized least squares fuzzy support vector regression for financial time series forecasting",
+    "authors": "Reshma Rastogi, Jayadeva, Suresh Chandra",
+    "venue": "Expert Systems with Applications",
+    "year": 2007,
+    "cited_by": 114,
+    "link": "https://doi.org/10.1016/j.eswa.2007.09.035"
+  },
+  {
+    "title": "Knowledge based proximal support vector machines",
+    "authors": "Reshma Rastogi, Jayadeva, Suresh Chandra",
+    "venue": "European Journal of Operational Research",
+    "year": 2007,
+    "cited_by": 42,
+    "link": "https://doi.org/10.1016/j.ejor.2007.11.023"
+  },
+  {
+    "title": "Fuzzy multi-category proximal support vector classification via generalized eigenvalues",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Soft Computing",
+    "year": 2006,
+    "cited_by": 30,
+    "link": "https://doi.org/10.1007/s00500-006-0130-2"
+  },
+  {
+    "title": "Regularized Least Squares Potential SVRs",
+    "authors": "Jayadeva, Alok Kanti Deb, Reshma Rastogi, Suresh Chandra",
+    "venue": "IEEE India Conference",
+    "year": 2006,
+    "cited_by": 0,
+    "link": "https://doi.org/10.1109/indcon.2006.302859"
+  },
+  {
+    "title": "Fuzzy linear proximal support vector machines for multi-category data classification",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Neurocomputing",
+    "year": 2005,
+    "cited_by": 20,
+    "link": "https://doi.org/10.1016/j.neucom.2004.09.002"
+  },
+  {
+    "title": "Fuzzy Proximal Support Vector Classification Via Generalized Eigenvalues",
+    "authors": "Jayadeva Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Lecture Notes in Computer Science",
+    "year": 2005,
+    "cited_by": 11,
+    "link": "https://doi.org/10.1007/11590316_54"
+  },
+  {
+    "title": "Fast and robust learning through fuzzy linear proximal support vector machines",
+    "authors": "Jayadeva, Reshma Rastogi, Suresh Chandra",
+    "venue": "Neurocomputing",
+    "year": 2004,
+    "cited_by": 51,
+    "link": "https://doi.org/10.1016/j.neucom.2004.02.004"
+  }
+]
