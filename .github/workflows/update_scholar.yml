@@ -146,6 +146,7 @@ jobs:
                           if a.get('author', {}).get('display_name')
                       ),
                       'venue': src.get('display_name') or '',
+                      'type': w.get('type') or '',
                       'publication_date': pub_date,
                       'year': year,
                       'cited_by': cited,
