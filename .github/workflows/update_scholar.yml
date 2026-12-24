@@ -11,6 +11,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -18,38 +19,65 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install scholarly
-        run: |
-          pip install "scholarly" "bibtexparser<2.0"
-          python -c "import bibtexparser.bibdatabase; print('bibtexparser v1 OK')"
-
-      - name: Fetch Scholar Profile
+      - name: Fetch Publications from OpenAlex
         env:
-          SCHOLAR_ID: "NqIkygEAAAAJ" # the `user=XXXX` value from the Scholar URL
+          AUTHOR_ID: ${{ vars.AUTHOR_ID }}
+          MAILTO: ${{ vars.OPENALEX_MAILTO }}
         run: |
-          python -c "
-          import json, os
-          from scholarly import scholarly
+          python -u -c "
+          import json, os, urllib.parse, urllib.request
 
-          author = scholarly.search_author_id(os.environ['SCHOLAR_ID'])
-          author = scholarly.fill(author, sections=['publications'])
+          author_id = (os.environ.get('AUTHOR_ID') or '').strip()
+          mailto = (os.environ.get('MAILTO') or '').strip()
+
+          if not author_id:
+              raise SystemExit('Missing AUTHOR_ID variable in GitHub Actions settings.')
+
+          if 'orcid.org' in author_id:
+              filter_key = 'author.orcid'
+          elif author_id.startswith('0000-'):
+              author_id = f'https://orcid.org/{author_id}'
+              filter_key = 'author.orcid'
+          else:
+              filter_key = 'author.id'
+
+          params = {
+              'filter': f'{filter_key}:{author_id}',
+              'sort': 'publication_year:desc',
+              'per-page': '200'
+          }
+          headers = {'User-Agent': 'mlsilab-pubs'}
+          if mailto:
+              params['mailto'] = mailto
+              headers['User-Agent'] = f'mlsilab-pubs (mailto:{mailto})'
+
+          url = 'https://api.openalex.org/works?' + urllib.parse.urlencode(params)
+          req = urllib.request.Request(url, headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.loads(resp.read().decode('utf-8'))
 
           papers = []
-          for pub in author.get('publications', []):
-              bib = pub.get('bib', {})
-              year = bib.get('pub_year', '')
+          for w in data.get('results', []):
+              authors = ', '.join(
+                  a.get('author', {}).get('display_name', '')
+                  for a in w.get('authorships', [])
+                  if a.get('author', {}).get('display_name')
+              )
+              loc = w.get('primary_location') or {}
+              src = loc.get('source') or {}
               papers.append({
-                  'title': bib.get('title', ''),
-                  'authors': bib.get('author', ''),
-                  'venue': bib.get('citation', ''),
-                  'year': int(year) if str(year).isdigit() else 0,
-                  'cited_by': pub.get('num_citations', 0),
-                  'link': pub.get('pub_url') or f\"https://scholar.google.com/citations?view_op=view_citation&user={os.environ['SCHOLAR_ID']}&citation_for_view={pub.get('author_pub_id', '')}\"
+                  'title': w.get('title') or 'Untitled',
+                  'authors': authors,
+                  'venue': src.get('display_name') or '',
+                  'year': w.get('publication_year') or 0,
+                  'cited_by': w.get('cited_by_count') or 0,
+                  'link': w.get('doi') or loc.get('landing_page_url') or w.get('id') or '#'
               })
 
           papers.sort(key=lambda x: (x['year'], x['cited_by']), reverse=True)
           with open('publications.json', 'w', encoding='utf-8') as f:
               json.dump(papers, f, indent=2, ensure_ascii=False)
+          print(f'Saved {len(papers)} papers from OpenAlex', flush=True)
           "
 
       - name: Commit & Push if changed
@@ -57,5 +85,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add publications.json
-          git diff --cached --quiet || git commit -m "chore: update Google Scholar publications"
+          git diff --cached --quiet || git commit -m "chore: update publications from OpenAlex"
           git push
