@@ -1,12 +1,21 @@
-name: Update Google Scholar Publications
+name: Update Scholar Publications (10 New Every 10m)
 
 on:
   schedule:
-    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC
+    - cron: "*/10 * * * *" # Every 10 min; switch back to "0 3 * * 1" once sync finishes
   workflow_dispatch:
+    inputs:
+      new_limit:
+        description: "Max new publications to add per run"
+        required: false
+        default: "10"
 
 permissions:
   contents: write
+
+concurrency:
+  group: publications-sync
+  cancel-in-progress: true
 
 jobs:
   fetch:
@@ -19,16 +28,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch Publications from OpenAlex
+      - name: Fetch Up to 10 New Publications (Latest to Oldest)
         env:
           AUTHOR_ID: ${{ vars.AUTHOR_ID }}
           MAILTO: ${{ vars.OPENALEX_MAILTO }}
+          API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          NEW_LIMIT: ${{ inputs.new_limit || '10' }}
         run: |
           python -u -c "
-          import json, os, urllib.parse, urllib.request
+          import json, os, re, urllib.parse, urllib.request
 
           author_id = (os.environ.get('AUTHOR_ID') or '').strip()
           mailto = (os.environ.get('MAILTO') or '').strip()
+          api_key = (os.environ.get('API_KEY') or '').strip()
+          new_limit = max(1, int(os.environ.get('NEW_LIMIT') or '10'))
+          max_scan_pages = 10
 
           if not author_id:
               raise SystemExit('Missing AUTHOR_ID variable in GitHub Actions settings.')
@@ -41,49 +55,187 @@ jobs:
           else:
               filter_key = 'author.id'
 
-          params = {
-              'filter': f'{filter_key}:{author_id}',
-              'sort': 'publication_year:desc',
-              'per-page': '200'
-          }
+          def norm_title(t):
+              return re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
+
+          def norm_doi(d):
+              val = (d or '').strip().lower()
+              for prefix in ('https://doi.org/', 'http://doi.org/', 'doi:'):
+                  if val.startswith(prefix):
+                      val = val[len(prefix):]
+              return val.strip()
+
+          def paper_key(p):
+              oid = (p.get('openalex_id') or '').strip().lower()
+              if oid:
+                  return f'id:{oid}'
+              doi = norm_doi(p.get('doi'))
+              if doi:
+                  return f'doi:{doi}'
+              return f'ty:{norm_title(p.get(\"title\"))}|{p.get(\"year\", 0)}'
+
+          existing = []
+          if os.path.exists('publications.json'):
+              with open('publications.json', 'r', encoding='utf-8') as f:
+                  loaded = json.load(f)
+                  if isinstance(loaded, list):
+                      existing = loaded
+
+          seen_keys = {paper_key(p) for p in existing}
+          seen_dois = {norm_doi(p.get('doi')) for p in existing if norm_doi(p.get('doi'))}
+          seen_titles = {norm_title(p.get('title')) for p in existing if p.get('title')}
+          print(f'Loaded {len(existing)} existing publications (skipping duplicates).', flush=True)
+
           headers = {'User-Agent': 'mlsilab-pubs'}
           if mailto:
-              params['mailto'] = mailto
               headers['User-Agent'] = f'mlsilab-pubs (mailto:{mailto})'
 
-          url = 'https://api.openalex.org/works?' + urllib.parse.urlencode(params)
-          req = urllib.request.Request(url, headers=headers)
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              data = json.loads(resp.read().decode('utf-8'))
+          newly_added = []
+          scanned = 0
+          skipped = 0
+          cursor = '*'
+          use_cursor = bool(api_key)
 
-          papers = []
-          for w in data.get('results', []):
-              authors = ', '.join(
-                  a.get('author', {}).get('display_name', '')
-                  for a in w.get('authorships', [])
-                  if a.get('author', {}).get('display_name')
-              )
-              loc = w.get('primary_location') or {}
-              src = loc.get('source') or {}
-              papers.append({
-                  'title': w.get('title') or 'Untitled',
-                  'authors': authors,
-                  'venue': src.get('display_name') or '',
-                  'year': w.get('publication_year') or 0,
-                  'cited_by': w.get('cited_by_count') or 0,
-                  'link': w.get('doi') or loc.get('landing_page_url') or w.get('id') or '#'
-              })
+          for page in range(1, max_scan_pages + 1):
+              if len(newly_added) >= new_limit:
+                  break
 
-          papers.sort(key=lambda x: (x['year'], x['cited_by']), reverse=True)
+              params = {
+                  'filter': f'{filter_key}:{author_id}',
+                  'sort': 'publication_date:desc',
+                  'per-page': '50',
+              }
+              if use_cursor:
+                  params['cursor'] = cursor
+              else:
+                  params['page'] = str(page)
+
+              if mailto:
+                  params['mailto'] = mailto
+              if api_key:
+                  params['api_key'] = api_key
+
+              url = 'https://api.openalex.org/works?' + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  data = json.loads(resp.read().decode('utf-8'))
+
+              results = data.get('results') or []
+              if not results:
+                  break
+
+              for w in results:
+                  scanned += 1
+                  loc = w.get('primary_location') or {}
+                  src = loc.get('source') or {}
+                  doi = (w.get('doi') or '').strip()
+                  doi_norm = norm_doi(doi)
+                  oid = (w.get('id') or '').strip()
+                  title = w.get('title') or 'Untitled'
+                  pub_date = w.get('publication_date') or ''
+                  year = w.get('publication_year') or 0
+                  cited = int(w.get('cited_by_count') or 0)
+
+                  candidate = {
+                      'openalex_id': oid,
+                      'doi': doi,
+                      'title': title,
+                      'authors': ', '.join(
+                          a.get('author', {}).get('display_name', '')
+                          for a in w.get('authorships', [])
+                          if a.get('author', {}).get('display_name')
+                      ),
+                      'venue': src.get('display_name') or '',
+                      'publication_date': pub_date,
+                      'year': year,
+                      'cited_by': cited,
+                      'link': doi or loc.get('landing_page_url') or oid or '#',
+                  }
+
+                  k = paper_key(candidate)
+                  t_norm = norm_title(title)
+                  if (
+                      k in seen_keys
+                      or (doi_norm and doi_norm in seen_dois)
+                      or (t_norm and t_norm in seen_titles)
+                  ):
+                      skipped += 1
+                      continue
+
+                  seen_keys.add(k)
+                  if doi_norm:
+                      seen_dois.add(doi_norm)
+                  if t_norm:
+                      seen_titles.add(t_norm)
+                  newly_added.append(candidate)
+
+                  if len(newly_added) >= new_limit:
+                      break
+
+              if use_cursor:
+                  cursor = (data.get('meta') or {}).get('next_cursor')
+                  if not cursor:
+                      break
+
+          if not newly_added:
+              print(f'No new publications found (scanned={scanned}, skipped={skipped}).', flush=True)
+              raise SystemExit(0)
+
+          merged = existing + newly_added
+          merged.sort(
+              key=lambda x: (
+                  x.get('publication_date') or f\"{x.get('year') or 0:04d}-00-00\",
+                  x.get('cited_by') or 0,
+              ),
+              reverse=True,
+          )
+
           with open('publications.json', 'w', encoding='utf-8') as f:
-              json.dump(papers, f, indent=2, ensure_ascii=False)
-          print(f'Saved {len(papers)} papers from OpenAlex', flush=True)
+              json.dump(merged, f, indent=2, ensure_ascii=False)
+
+          print(
+              f'Added {len(newly_added)} new publications (scanned={scanned}, '
+              f'skipped={skipped}, total={len(merged)}).',
+              flush=True,
+          )
           "
 
-      - name: Commit & Push if changed
+      - name: Verify Zero Duplicate Titles or DOIs
+        run: |
+          python -u -c "
+          import json, re
+          from collections import defaultdict
+
+          with open('publications.json', encoding='utf-8') as f:
+              papers = json.load(f)
+
+          norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', (s or '').lower()).strip()
+          titles, dois = defaultdict(list), defaultdict(list)
+
+          for i, p in enumerate(papers):
+              if t := norm(p.get('title')):
+                  titles[t].append((i, p.get('year'), p.get('title')))
+              raw_doi = (p.get('doi') or '').strip().lower()
+              for prefix in ('https://doi.org/', 'http://doi.org/', 'doi:'):
+                  if raw_doi.startswith(prefix):
+                      raw_doi = raw_doi[len(prefix):]
+              if d := raw_doi.strip():
+                  dois[d].append((i, p.get('year'), p.get('doi')))
+
+          dup_t = {k: v for k, v in titles.items() if len(v) > 1}
+          dup_d = {k: v for k, v in dois.items() if len(v) > 1}
+
+          print(f'Total: {len(papers)} | Dup titles: {len(dup_t)} | Dup DOIs: {len(dup_d)}', flush=True)
+          for label, dups in [('TITLE', dup_t), ('DOI', dup_d)]:
+              for k, items in dups.items():
+                  print(f'[{label}] {k} -> {items}', flush=True)
+          assert not dup_t and not dup_d, 'Duplicates found!'
+          "
+
+      - name: Commit & Push Only If New Papers Added
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add publications.json
-          git diff --cached --quiet || git commit -m "chore: update publications from OpenAlex"
+          git diff --cached --quiet || git commit -m "chore: add up to 10 new publications"
           git push
