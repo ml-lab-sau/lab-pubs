@@ -1,0 +1,59 @@
+name: Update Google Scholar Publications
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install scholarly
+        run: pip install scholarly
+
+      - name: Fetch Scholar Profile
+        env:
+          SCHOLAR_ID: "user=NqIkygEAAAAJ" # the `user=XXXX` value from the Scholar URL
+        run: |
+          python -c "
+          import json, os
+          from scholarly import scholarly
+
+          author = scholarly.search_author_id(os.environ['SCHOLAR_ID'])
+          author = scholarly.fill(author, sections=['publications'])
+
+          papers = []
+          for pub in author.get('publications', []):
+              bib = pub.get('bib', {})
+              year = bib.get('pub_year', '')
+              papers.append({
+                  'title': bib.get('title', ''),
+                  'authors': bib.get('author', ''),
+                  'venue': bib.get('citation', ''),
+                  'year': int(year) if str(year).isdigit() else 0,
+                  'cited_by': pub.get('num_citations', 0),
+                  'link': pub.get('pub_url') or f\"https://scholar.google.com/citations?view_op=view_citation&user={os.environ['SCHOLAR_ID']}&citation_for_view={pub.get('author_pub_id', '')}\"
+              })
+
+          papers.sort(key=lambda x: (x['year'], x['cited_by']), reverse=True)
+          with open('publications.json', 'w', encoding='utf-8') as f:
+              json.dump(papers, f, indent=2, ensure_ascii=False)
+          "
+
+      - name: Commit & Push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add publications.json
+          git diff --cached --quiet || git commit -m "chore: update Google Scholar publications"
+          git push
