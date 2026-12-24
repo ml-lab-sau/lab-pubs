@@ -19,7 +19,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install scholarly
-        run: pip install scholarly
+        run: |
+          pip install "scholarly" "bibtexparser<2.0"
+          python -c "import bibtexparser.bibdatabase; print('bibtexparser v1 OK')"
 
       - name: Fetch Scholar Profile
         env:
